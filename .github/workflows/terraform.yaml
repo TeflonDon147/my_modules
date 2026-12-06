@@ -1,0 +1,32 @@
+name: Terraform
+
+on:
+  push:
+    branches:
+      - main
+env:
+  AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - name: echo
+        run: echo "running terraform"
+      - name: checkout
+        uses: actions/checkout@v7
+      - name: install terraform
+        uses: hashicorp/setup-terraform@v4
+      - name: initialize
+        run: terraform init
+      - name: validate
+        run: terraform validate
+      - name: format
+        run: terraform fmt -show
+        continue-on-error: true
+      - name: plan
+        run: terraform plan
+        if: success()
+      - name: apply
+        run: terraform apply -auto-approve
