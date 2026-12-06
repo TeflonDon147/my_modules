@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: teflon
+        working-directory: ./teflon
     steps:
       - name: echo
         run: echo "running terraform"
