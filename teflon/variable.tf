@@ -8,7 +8,7 @@ variable "instance_type" {
 
 }
 
-variable "key-pair" {
+variable "key_pair" {
   type = string
 }
 
@@ -28,11 +28,11 @@ variable "ingress" {
 }
 
 variable "egress" {
-  type = list(number)
+  type    = list(number)
   default = [0]
 }
 
 variable "rt_cidr_block" {
-  type    = string
+  type = string
 
 }

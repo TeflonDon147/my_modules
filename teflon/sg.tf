@@ -6,23 +6,23 @@ resource "aws_security_group" "teflon" {
     iterator = port
     for_each = var.ingress
     content {
-      from_port = port.value
-      to_port   = port.value
-      protocol  = "tcp"
+      from_port   = port.value
+      to_port     = port.value
+      protocol    = "tcp"
       cidr_blocks = ["0.0.0.0/0"]
     }
   }
-  dynamic egress {
+  dynamic "egress" {
     for_each = var.egress
     iterator = port
     content {
-      from_port = port.value
-      to_port   = port.value
-      protocol  = "-1"
+      from_port   = port.value
+      to_port     = port.value
+      protocol    = "-1"
       cidr_blocks = ["0.0.0.0/0"]
     }
   }
   tags = {
-    name: "allow ssh"
+    name : "allow ssh"
   }
 }
