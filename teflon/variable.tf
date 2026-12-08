@@ -22,3 +22,13 @@ variable "cidr_block" {
   type = string
   default = "10.0.0.0/16"
 }
+
+variable "ingress" {
+  type = list(number)
+  default = [ 22, 80, 8080, 53, 443, 23 ]
+}
+
+variable "egress" {
+  type = list(number)
+  default = [0]
+}
