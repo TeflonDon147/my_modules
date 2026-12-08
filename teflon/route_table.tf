@@ -7,7 +7,7 @@ resource "aws_route_table" "teflon" {
   }
 
   tags = {
-    Name = "maya_rt"
+    Name = "m_rt"
   }
 }
 
