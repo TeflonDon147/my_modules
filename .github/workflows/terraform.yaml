@@ -23,7 +23,7 @@ jobs:
       - name: Configure AWS Credentials for my organization
         uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
-            audience: sts.amazonaws.com.cn
+            audience: sts.amazonaws.com
             aws-region: us-east-1
             role-to-assume: ${{ secrets.CI_ROLE }}
       - name: initialize
