@@ -16,6 +16,12 @@ jobs:
         uses: actions/checkout@v4
       - name: install modules
         run: npm install semantic-release @semantic-release/git @semantic-release/github -d
+      - name: Checkov GitHub Action
+        uses: bridgecrewio/checkov-action@v12
+        with:
+            # This will add both a CLI output to the console and create a results.sarif file
+            output_format: cli,sarif
+            output_file_path: console,results.sarif
       - name: release
         run: npx semantic-release
         env:
