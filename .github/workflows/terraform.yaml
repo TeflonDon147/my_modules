@@ -20,11 +20,15 @@ jobs:
         uses: actions/checkout@v7
       - name: install terraform
         uses: hashicorp/setup-terraform@v4
-      - name: Configure AWS Credentials for my organization
+      - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
             aws-region: us-east-1
             role-to-assume: ${{ secrets.CI_ROLE }}
+
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
+
       - name: initialize
         run: terraform init
       - name: validate
