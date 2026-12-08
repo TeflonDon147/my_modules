@@ -23,12 +23,8 @@ jobs:
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
-            aws-region: us-east-1
-            role-to-assume: ${{ secrets.CI_ROLE }}
-
-      - name: Verify AWS identity
-        run: aws sts get-caller-identity
-
+          aws-region: us-east-1
+          role-to-assume: ${{ secrets.CI_ROLE }}
       - name: initialize
         run: terraform init
       - name: validate
