@@ -3,7 +3,7 @@ resource "aws_route_table" "teflon" {
 
   route {
     cidr_block = var.rt_cidr_block
-    #gateway_id = aws_internet_gateway.teflon.id
+    gateway_id = aws_internet_gateway.teflon.id
   }
 
   tags = {
