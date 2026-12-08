@@ -34,7 +34,7 @@ jobs:
       - name: validate
         run: terraform validate
       - name: format
-        run: terraform fmt -show
+        run: terraform fmt -show -recursive
         continue-on-error: true
       - name: plan
         run: terraform plan
