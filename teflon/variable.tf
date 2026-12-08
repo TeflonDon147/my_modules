@@ -32,3 +32,8 @@ variable "egress" {
   type = list(number)
   default = [0]
 }
+
+variable "rt_cidr_block" {
+  type    = string
+  default = "0.0.0.0/0"
+}
