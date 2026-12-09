@@ -29,7 +29,7 @@ variable "cidr_block" {
 
 variable "ingress" {
   type = list(number)
-  default = [ 23, 80. 8080, 443, 22 ]
+  default = [ 23, 80, 8080, 443, 22 ]
 
 }
 
